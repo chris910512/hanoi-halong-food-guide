@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Eating in Hà Nội and Hạ Long — a field guide</title>
+<meta name="description" content="A traveller's field guide to the food of northern Vietnam: what each dish is, what it tastes like, when to eat it, and the exact sentence to say when you order.">
+<meta property="og:title" content="Eating in Hà Nội and Hạ Long">
+<meta property="og:description" content="29 dishes and drinks of northern Vietnam, with what they are and how to order them.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;0,900;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --herbwash:#E7EDE4;
+    --rice:#FCFBF7;
+    --turmeric:#E0A012;
+    --lacquer:#93261E;
+    --jade:#124F44;
+    --jade-deep:#0E3B33;
+    --robusta:#4A2C1D;
+    --ink:#16120F;
+    --ink-soft:#4E4740;
+    --line:rgba(22,18,15,.14);
+    --display:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --body:"Lora",Georgia,"Times New Roman",serif;
+    --gut:clamp(1.15rem,4vw,3.25rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--herbwash);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:var(--lacquer);}
+  :focus-visible{outline:3px solid var(--lacquer);outline-offset:3px;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--jade-deep);
+    color:var(--rice);
+    padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5.5rem);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:7px;
+    background:linear-gradient(90deg,var(--turmeric) 0 25%,var(--lacquer) 25% 50%,var(--jade) 50% 75%,var(--robusta) 75% 100%);
+  }
+  .kicker{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.78rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--turmeric);
+    margin:0 0 1.4rem;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(2.35rem,6.4vw,4.6rem);
+    line-height:1.02;
+    letter-spacing:-.028em;
+    margin:0 0 2.6rem;
+    max-width:16ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--turmeric);}
+
+  .phrase{
+    border-top:1px solid rgba(252,251,247,.22);
+    padding-top:2rem;
+    max-width:44rem;
+  }
+  .phrase-label{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(252,251,247,.55);
+    margin:0 0 .9rem;
+  }
+  .phrase-line{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(1.7rem,5.2vw,3.1rem);
+    line-height:1.14;
+    letter-spacing:-.02em;
+    margin:0 0 1.1rem;
+  }
+  .cycle{
+    color:var(--turmeric);
+    display:inline-block;
+    min-width:5ch;
+    transition:opacity .34s ease,transform .34s ease;
+  }
+  .cycle.out{opacity:0;transform:translateY(-.28em);}
+  .phrase p{
+    margin:0;
+    color:rgba(252,251,247,.78);
+    font-size:1.02rem;
+    max-width:38rem;
+  }
+
+  /* ---------- intro notes ---------- */
+  .notes{padding:clamp(3rem,6vw,4.5rem) 0 clamp(1rem,3vw,2rem);}
+  .notes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:clamp(1.4rem,3vw,2.6rem);
+  }
+  .note h3{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:1rem;
+    letter-spacing:-.01em;
+    margin:0 0 .5rem;
+    padding-top:.85rem;
+    border-top:3px solid var(--ink);
+  }
+  .note p{margin:0;font-size:.96rem;color:var(--ink-soft);}
+
+  /* ---------- sections ---------- */
+  .section{padding:clamp(3rem,6vw,4.75rem) 0 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:1rem;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1.15rem;
+    margin-bottom:2.4rem;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(1.6rem,4vw,2.5rem);
+    letter-spacing:-.028em;
+    margin:0;
+    line-height:1.08;
+  }
+  .section-head .tick{
+    width:1.5rem;height:1.5rem;flex:0 0 auto;
+    border-radius:50%;
+    align-self:center;
+  }
+  .section-head p{
+    margin:0;
+    flex:1 1 22rem;
+    color:var(--ink-soft);
+    font-size:.98rem;
+    font-style:italic;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(288px,1fr));
+    gap:clamp(1.2rem,2.4vw,1.9rem);
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--rice);
+    border:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .55s ease,transform .55s ease,box-shadow .25s ease;
+  }
+  .card.shown{opacity:1;transform:none;}
+  .card:hover{box-shadow:0 14px 30px -18px rgba(22,18,15,.5);}
+
+  .shot{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--turmeric);}
+  .shot img{width:100%;height:100%;object-fit:cover;}
+  .plate{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:1rem;
+    text-align:center;
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    letter-spacing:-.03em;
+    line-height:1.05;
+    color:var(--rice);
+  }
+  .cat-standards .shot,.cat-standards .plate{background:var(--turmeric);}
+  .cat-standards .plate{color:var(--ink);}
+  .cat-deeper .shot,.cat-deeper .plate{background:var(--lacquer);}
+  .cat-coast .shot,.cat-coast .plate{background:var(--jade);}
+  .cat-drinks .shot,.cat-drinks .plate{background:var(--robusta);}
+
+  .card-body{padding:1.35rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1;}
+  .name{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:1.42rem;
+    letter-spacing:-.022em;
+    line-height:1.14;
+    margin:0 0 .3rem;
+  }
+  .say{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:.83rem;
+    color:var(--ink-soft);
+    margin:0 0 .95rem;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none;}
+  .tags li{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.68rem;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    padding:.28rem .55rem;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .desc{margin:0 0 1.25rem;font-size:.97rem;flex:1;}
+  .order{
+    border-top:1px solid var(--line);
+    padding-top:.9rem;
+    margin-top:auto;
+  }
+  .order-label{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.66rem;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:.3rem;
+  }
+  .order-vn{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:1rem;
+    margin:0 0 .3rem;
+    line-height:1.35;
+  }
+  .price{margin:0;font-size:.85rem;color:var(--ink-soft);font-style:italic;}
+
+  /* ---------- phrasebook ---------- */
+  .phrasebook{
+    margin:clamp(4rem,8vw,6.5rem) 0 0;
+    background:var(--ink);
+    color:var(--rice);
+    padding:clamp(2.6rem,6vw,4.25rem) 0;
+  }
+  .phrasebook h2{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(1.5rem,3.6vw,2.2rem);
+    letter-spacing:-.028em;
+    margin:0 0 .6rem;
+  }
+  .phrasebook .lede{color:rgba(252,251,247,.7);margin:0 0 2.2rem;max-width:40rem;font-style:italic;}
+  .pb-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:1.5rem 2rem;
+  }
+  .pb-item{border-top:2px solid var(--turmeric);padding-top:.75rem;}
+  .pb-vn{font-family:var(--display);font-weight:800;font-size:1.1rem;margin:0 0 .15rem;}
+  .pb-en{margin:0;font-size:.92rem;color:rgba(252,251,247,.72);}
+
+  /* ---------- footer ---------- */
+  footer{padding:clamp(2.5rem,5vw,3.75rem) 0;font-size:.88rem;color:var(--ink-soft);}
+  footer p{margin:0 0 .5rem;max-width:46rem;}
+
+  @media (max-width:520px){
+    body{font-size:16px;}
+    .grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .card{opacity:1;transform:none;transition:none;}
+    .cycle{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Northern Vietnam / A field guide</p>
+    <h1>What to eat in <em>Hà Nội</em> and <em>Hạ Long</em></h1>
+    <div class="phrase">
+      <p class="phrase-label">The only sentence you really need</p>
+      <p class="phrase-line">Cho tôi một <span class="cycle" id="cycle">phở</span></p>
+      <p>It means "give me one ___". Point at the pot, say the name, hold up a finger. That covers roughly every meal on this page.</p>
+    </div>
+  </div>
+</header>
+
+<section class="notes">
+  <div class="wrap">
+    <div class="notes-grid">
+      <div class="note">
+        <h3>Eat by the clock</h3>
+        <p>Breakfast dishes are gone by mid-morning and the best phở shops sell out before noon. Snails, grilled seafood and beer are evening food. Almost nothing good happens at 3pm.</p>
+      </div>
+      <div class="note">
+        <h3>Follow the stools</h3>
+        <p>A crowd of locals on low plastic stools is the only review that matters. Sit down, and if there is no menu, look at the next table and point.</p>
+      </div>
+      <div class="note">
+        <h3>Bring small notes</h3>
+        <p>Most stalls want cash in 10,000, 20,000 and 50,000 VND notes, though QR bank transfer is now common. The jug of iced tea on the table is free or close to it.</p>
+      </div>
+      <div class="note">
+        <h3>The herbs are yours</h3>
+        <p>Lime, chilli, garlic vinegar and the pile of herbs are part of the dish, not decoration. Add them yourself, taste, adjust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="guide"></main>
+
+<section class="phrasebook">
+  <div class="wrap">
+    <h2>Six phrases that do the rest</h2>
+    <p class="lede">Say them badly. Nobody minds, and it works better than English almost everywhere outside the tourist streets.</p>
+    <div class="pb-grid">
+      <div class="pb-item"><p class="pb-vn">Bao nhiêu tiền?</p><p class="pb-en">How much is it?</p></div>
+      <div class="pb-item"><p class="pb-vn">Tính tiền</p><p class="pb-en">The bill, please.</p></div>
+      <div class="pb-item"><p class="pb-vn">Không cay</p><p class="pb-en">Not spicy.</p></div>
+      <div class="pb-item"><p class="pb-vn">Không mắm tôm</p><p class="pb-en">No fermented shrimp paste. Useful once, at most.</p></div>
+      <div class="pb-item"><p class="pb-vn">Cho tôi thêm rau</p><p class="pb-en">More herbs, please.</p></div>
+      <div class="pb-item"><p class="pb-vn">Ngon quá</p><p class="pb-en">This is delicious. Worth learning first.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Prices are rough street prices and move around. Tourist districts charge more, and a sit-down restaurant version of any of these can cost several times the street version.</p>
+    <p>Dish names are written with Vietnamese diacritics because the marks change the word. If you are typing a name into a map app, the unmarked spelling usually works too.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   PHOTOS
+   Local files, filled in by running fetch-photos.sh once. These
+   need no network and work in every viewer.
+   You can also paste any image URL here instead, and it wins
+   over everything below.
+   ============================================================ */
+const PHOTOS = {
+  pho: "photos/pho.jpg",
+  "bun-cha": "photos/bun-cha.jpg",
+  "banh-mi": "photos/banh-mi.jpg",
+  "banh-cuon": "photos/banh-cuon.jpg",
+  "nem-ran": "photos/nem-ran.jpg",
+  "goi-cuon": "photos/goi-cuon.jpg",
+  "pho-cuon": "photos/pho-cuon.jpg",
+  "banh-xeo": "photos/banh-xeo.jpg",
+  "bun-dau": "photos/bun-dau.jpg",
+  "cha-ca": "photos/cha-ca.jpg",
+  "bun-rieu": "photos/bun-rieu.jpg",
+  "bun-thang": "photos/bun-thang.jpg",
+  oc: "photos/oc.jpg",
+  "nem-cua-be": "photos/nem-cua-be.jpg",
+  "banh-tom": "photos/banh-tom.jpg",
+  "xoi-xeo": "photos/xoi-xeo.jpg",
+  "cha-muc": "photos/cha-muc.jpg",
+  ngan: "photos/ngan.jpg",
+  "hai-san-nuong": "photos/hai-san-nuong.jpg",
+  "banh-da-cua": "photos/banh-da-cua.jpg",
+  "ca-phe-sua-da": "photos/ca-phe-sua-da.jpg",
+  "ca-phe-trung": "photos/ca-phe-trung.jpg",
+  "ca-phe-cot-dua": "photos/ca-phe-cot-dua.jpg",
+  "ca-phe-muoi": "photos/ca-phe-muoi.jpg",
+  "sua-chua-ca-phe": "photos/sua-chua-ca-phe.jpg",
+  "nuoc-mia": "photos/nuoc-mia.jpg",
+  "sinh-to": "photos/sinh-to.jpg",
+  che: "photos/che.jpg",
+  "bia-hoi": "photos/bia-hoi.jpg"
+};
+
+/* Where to look for each photo. wiki entries are tried in order as
+   [language, article title], then the commons text search as a last resort. */
+const PHOTO_SOURCES = {
+  pho:               { wiki: [["vi", "Phở"], ["en", "Phở"]], commons: "Phở bò" },
+  "bun-cha":         { wiki: [["vi", "Bún chả"], ["en", "Bún chả"]], commons: "Bún chả" },
+  "banh-mi":         { wiki: [["vi", "Bánh mì Việt Nam"], ["en", "Bánh mì"]], commons: "Bánh mì thịt" },
+  "banh-cuon":       { wiki: [["vi", "Bánh cuốn"], ["en", "Bánh cuốn"]], commons: "Bánh cuốn" },
+  "nem-ran":         { wiki: [["vi", "Nem rán"], ["en", "Chả giò"]], commons: "Nem rán" },
+  "goi-cuon":        { wiki: [["vi", "Gỏi cuốn"], ["en", "Gỏi cuốn"]], commons: "Gỏi cuốn" },
+  "pho-cuon":        { wiki: [["vi", "Phở cuốn"]], commons: "Phở cuốn" },
+  "banh-xeo":        { wiki: [["vi", "Bánh xèo"], ["en", "Bánh xèo"]], commons: "Bánh xèo" },
+  "bun-dau":         { wiki: [["vi", "Bún đậu mắm tôm"], ["en", "Bún đậu mắm tôm"]], commons: "Bún đậu mắm tôm" },
+  "cha-ca":          { wiki: [["vi", "Chả cá Lã Vọng"], ["en", "Chả cá Lã Vọng"]], commons: "Chả cá Lã Vọng" },
+  "bun-rieu":        { wiki: [["vi", "Bún riêu"], ["en", "Bún riêu"]], commons: "Bún riêu" },
+  "bun-thang":       { wiki: [["vi", "Bún thang"], ["en", "Bún thang"]], commons: "Bún thang" },
+  oc:                { wiki: [["vi", "Ốc luộc"], ["vi", "Bún ốc"]], commons: "Ốc luộc" },
+  "nem-cua-be":      { wiki: [["vi", "Nem cua bể"]], commons: "Nem cua bể" },
+  "banh-tom":        { wiki: [["vi", "Bánh tôm Hồ Tây"], ["en", "Bánh tôm"]], commons: "Bánh tôm Hồ Tây" },
+  "xoi-xeo":         { wiki: [["vi", "Xôi xéo"], ["en", "Xôi xéo"]], commons: "Xôi xéo" },
+  "cha-muc":         { wiki: [["vi", "Chả mực"]], commons: "Chả mực Hạ Long" },
+  ngan:              { wiki: [["vi", "Ngán"]], commons: "Cháo ngán" },
+  "hai-san-nuong":   { wiki: [], commons: "Grilled seafood Vietnam" },
+  "banh-da-cua":     { wiki: [["vi", "Bánh đa cua"], ["en", "Bánh đa cua"]], commons: "Bánh đa cua" },
+  "ca-phe-sua-da":   { wiki: [["vi", "Cà phê sữa đá"], ["en", "Vietnamese iced coffee"]], commons: "Cà phê sữa đá" },
+  "ca-phe-trung":    { wiki: [["vi", "Cà phê trứng"], ["en", "Egg coffee"]], commons: "Cà phê trứng" },
+  "ca-phe-cot-dua":  { wiki: [["vi", "Cà phê cốt dừa"]], commons: "Coconut coffee Vietnam" },
+  "ca-phe-muoi":     { wiki: [["vi", "Cà phê muối"]], commons: "Cà phê muối" },
+  "sua-chua-ca-phe": { wiki: [["vi", "Sữa chua cà phê"]], commons: "Sữa chua cà phê" },
+  "nuoc-mia":        { wiki: [["vi", "Nước mía"], ["en", "Sugarcane juice"]], commons: "Nước mía" },
+  "sinh-to":         { wiki: [["vi", "Sinh tố"]], commons: "Sinh tố bơ" },
+  che:               { wiki: [["vi", "Chè (món ăn)"], ["en", "Chè"]], commons: "Chè Việt Nam" },
+  "bia-hoi":         { wiki: [["vi", "Bia hơi"], ["en", "Bia hơi"]], commons: "Bia hơi Hà Nội" }
+};
+
+const SECTIONS = [
+  {
+    id: "standards",
+    title: "The ones you came for",
+    blurb: "Famous outside Vietnam, and still the best version of themselves here.",
+    colour: "var(--turmeric)",
+    dishes: [
+      {
+        id: "pho", name: "Phở", say: "fuh",
+        tags: ["Noodle soup", "Hà Nội", "Breakfast"],
+        desc: "Flat rice noodles in a clear broth simmered for hours with charred ginger, onion, star anise and cinnamon, topped with beef or chicken. The northern bowl is deliberately plain: no hoisin, no bean sprouts, just spring onion, lime, chilli and a saucer of pickled garlic. Judge a shop on the broth alone.",
+        order: "Cho tôi một bát phở bò.", price: "40,000 to 70,000 VND"
+      },
+      {
+        id: "bun-cha", name: "Bún chả", say: "boon char",
+        tags: ["Grill", "Hà Nội", "Lunch"],
+        desc: "Charcoal-grilled pork patties and belly slices sitting in a bowl of warm, sweet-sour fish sauce broth, served beside cold rice vermicelli and a mountain of herbs. You do the assembly: dunk the noodles and greens into the bowl, eat, repeat. A Hanoi invention and a lunchtime dish only.",
+        order: "Cho tôi một suất bún chả.", price: "40,000 to 60,000 VND"
+      },
+      {
+        id: "banh-mi", name: "Bánh mì", say: "bahn mee",
+        tags: ["Sandwich", "Everywhere", "Any time"],
+        desc: "A short baguette with a thin, shattering crust and an airy crumb, made lighter by rice flour. Split and loaded with pâté, cold cuts or grilled pork, pickled carrot and daikon, cucumber, coriander and chilli. The French left the bread and Vietnam did the rest.",
+        order: "Cho tôi một cái bánh mì.", price: "20,000 to 45,000 VND"
+      },
+      {
+        id: "banh-cuon", name: "Bánh cuốn", say: "bahn kwuhn",
+        tags: ["Steamed", "Hà Nội", "Breakfast"],
+        desc: "Rice batter poured onto a cloth stretched over boiling water, steamed into a sheet thinner than paper, then rolled around minced pork and wood ear mushroom. Showered with fried shallots and dipped in warm, diluted fish sauce. Watching it made is half the point, so sit where you can see the pot.",
+        order: "Cho tôi một suất bánh cuốn.", price: "30,000 to 50,000 VND"
+      },
+      {
+        id: "nem-ran", name: "Nem rán", say: "nem zahn",
+        tags: ["Fried", "Hà Nội", "Any time"],
+        desc: "The fried spring roll, called chả giò in the south. Pork, crab or shrimp with glass noodle and wood ear, wrapped in rice paper and fried until blistered. Wrap the hot roll in lettuce and herbs before dipping, which is the step most visitors skip.",
+        order: "Cho tôi một đĩa nem rán.", price: "40,000 to 70,000 VND"
+      },
+      {
+        id: "goi-cuon", name: "Gỏi cuốn", say: "goy kwuhn",
+        tags: ["Fresh roll", "Everywhere", "Any time"],
+        desc: "The unfried cousin: shrimp, poached pork, vermicelli and herbs in soft rice paper, translucent enough to see the filling. Served cold with peanut sauce or fish sauce. Lighter than everything else on this page and the safest thing to order on a hot afternoon.",
+        order: "Cho tôi hai cái gỏi cuốn.", price: "30,000 to 60,000 VND"
+      },
+      {
+        id: "pho-cuon", name: "Phở cuốn", say: "fuh kwuhn",
+        tags: ["Fresh roll", "Hà Nội", "Dinner"],
+        desc: "A Hanoi original from the streets around Trúc Bạch lake: the uncut sheet of fresh phở noodle wrapped around stir-fried beef, lettuce and herbs, then dipped in fish sauce. If you like phở and gỏi cuốn, this is both at once, and you will not find it done properly anywhere else in the country.",
+        order: "Cho tôi một đĩa phở cuốn.", price: "60,000 to 90,000 VND"
+      },
+      {
+        id: "banh-xeo", name: "Bánh xèo", say: "bahn say-oh",
+        tags: ["Fried", "Southern dish", "Dinner"],
+        desc: "A turmeric-yellow rice flour crepe filled with pork, shrimp and bean sprouts, fried until the edges go lacy. The name means sizzling cake, after the sound the batter makes. Worth knowing that this belongs to the centre and south: Hanoi has good specialists, but it is a visitor here too.",
+        order: "Cho tôi một cái bánh xèo.", price: "50,000 to 90,000 VND"
+      }
+    ]
+  },
+  {
+    id: "deeper",
+    title: "What Hà Nội actually eats",
+    blurb: "Northern dishes that rarely travel. This is where the city gets interesting.",
+    colour: "var(--lacquer)",
+    dishes: [
+      {
+        id: "bun-dau", name: "Bún đậu mắm tôm", say: "boon dow mahm tom",
+        tags: ["Tray meal", "Hà Nội", "Lunch"],
+        desc: "A bamboo tray of fried tofu, cold vermicelli cakes, boiled pork belly, green rice sausage and herbs, built around a dish of mắm tôm: fermented shrimp paste whipped with lime, sugar and chilli until it foams. Pungent, savoury and the single most divisive thing here. Ask for fish sauce instead if you want an exit route.",
+        order: "Cho tôi một suất bún đậu.", price: "50,000 to 90,000 VND"
+      },
+      {
+        id: "cha-ca", name: "Chả cá", say: "cha gah",
+        tags: ["Table grill", "Hà Nội", "Dinner"],
+        desc: "White fish marinated in turmeric and galangal, then fried at your table in a pan with an absurd volume of dill and spring onion. You spoon it over vermicelli with roasted peanuts, herbs and a little shrimp paste. Hanoi's most famous sit-down dish, and there is a street named after it.",
+        order: "Cho tôi một suất chả cá.", price: "150,000 to 250,000 VND per person"
+      },
+      {
+        id: "bun-rieu", name: "Bún riêu", say: "boon zee-oh",
+        tags: ["Noodle soup", "Hà Nội", "Lunch"],
+        desc: "A tomato broth built on freshwater paddy crab, sour and light, with soft curds of crab paste, fried tofu and often snails or beef. Comes with a spoon of shrimp paste and a wedge of lime on the side. The bowl to order when you have had enough beef broth for one trip.",
+        order: "Cho tôi một bát bún riêu.", price: "35,000 to 60,000 VND"
+      },
+      {
+        id: "bun-thang", name: "Bún thang", say: "boon tahng",
+        tags: ["Noodle soup", "Hà Nội", "Breakfast"],
+        desc: "The fussiest bowl in the city: a clear chicken and dried shrimp broth poured over vermicelli arranged with shredded omelette, chicken, pork sausage and herbs, each cut to the same thread. Delicate rather than rich, and traditionally a way of using up the last of the New Year leftovers.",
+        order: "Cho tôi một bát bún thang.", price: "50,000 to 80,000 VND"
+      },
+      {
+        id: "oc", name: "Ốc", say: "ohk",
+        tags: ["Snails", "Hà Nội", "Evening"],
+        desc: "Snails, an entire evening genre. Ốc luộc are boiled with lemongrass and ginger and picked out with a thorn or toothpick, dipped in a ginger, lime and chilli sauce. Bún ốc puts them in a sour tomato broth instead. Ordered by the plate with beer and a lot of talking.",
+        order: "Cho tôi một đĩa ốc luộc.", price: "40,000 to 80,000 VND a plate"
+      },
+      {
+        id: "nem-cua-be", name: "Nem cua bể", say: "nem kwah beh",
+        tags: ["Fried", "Coast", "Any time"],
+        desc: "The Hải Phòng version of the spring roll: square, palm-sized and packed with sea crab, so it is richer and messier than the standard nem. Cut into quarters at the table and often served alongside bún chả in Hanoi. If you see the square shape, order it.",
+        order: "Cho tôi một đĩa nem cua bể.", price: "50,000 to 90,000 VND"
+      },
+      {
+        id: "banh-tom", name: "Bánh tôm Hồ Tây", say: "bahn tome ho tie",
+        tags: ["Fried", "Hà Nội", "Afternoon"],
+        desc: "Batons of sweet potato and whole freshwater prawns dropped into batter and deep-fried into a crisp raft, shell and all. Eaten by West Lake with herbs, pickled papaya and dipping sauce. An afternoon snack rather than a meal, best with a cold drink.",
+        order: "Cho tôi một đĩa bánh tôm.", price: "50,000 to 100,000 VND"
+      },
+      {
+        id: "xoi-xeo", name: "Xôi xéo", say: "soy say-oh",
+        tags: ["Sticky rice", "Hà Nội", "Breakfast"],
+        desc: "Sticky rice steamed with turmeric water so it turns gold, topped with a dome of mung bean shaved off a block with a knife, plus fried shallots and a spoonful of fat. Handed to you in a banana leaf for the price of nothing. The commuter breakfast of the Old Quarter.",
+        order: "Cho tôi một gói xôi xéo.", price: "15,000 to 35,000 VND"
+      }
+    ]
+  },
+  {
+    id: "coast",
+    title: "Hạ Long and the coast",
+    blurb: "Quảng Ninh and Hải Phòng cook differently from the capital. Do not eat phở for three days by the sea.",
+    colour: "var(--jade)",
+    dishes: [
+      {
+        id: "cha-muc", name: "Chả mực", say: "cha muhk",
+        tags: ["Squid", "Hạ Long", "Any time"],
+        desc: "Hạ Long's own dish and the reason to eat here rather than in Hanoi. Fresh squid is pounded by hand rather than blended, so the paste keeps a springy bite, then seasoned and fried into golden patties. Eaten with sticky rice for breakfast or stuffed into a bánh mì. It genuinely does not taste the same once it leaves Quảng Ninh.",
+        order: "Cho tôi một suất chả mực.", price: "60,000 to 120,000 VND"
+      },
+      {
+        id: "ngan", name: "Ngán", say: "ngahn",
+        tags: ["Shellfish", "Hạ Long", "Dinner"],
+        desc: "A local mud clam that Hạ Long treats as a delicacy, grilled over coals, steamed with lemongrass, or stirred into rice porridge as cháo ngán late at night. The juice is also mixed into rice wine, which locals will happily pour for you and which you may only need once.",
+        order: "Cho tôi một bát cháo ngán.", price: "60,000 to 150,000 VND"
+      },
+      {
+        id: "hai-san-nuong", name: "Hải sản nướng", say: "high sahn nuh-erng",
+        tags: ["Grill", "Hạ Long", "Evening"],
+        desc: "Grilled seafood by the harbour and the night market: scallops under spring onion oil and crushed peanuts, mantis shrimp, oysters, razor clams, prawns. Prices are usually by weight, so agree the number before it hits the coals. Point at the tank, hold up fingers, sit down.",
+        order: "Cho tôi hải sản nướng.", price: "By weight, from 150,000 VND for two"
+      },
+      {
+        id: "banh-da-cua", name: "Bánh đa cua", say: "bahn dah kwah",
+        tags: ["Noodle soup", "Hải Phòng", "Lunch"],
+        desc: "Hải Phòng's signature bowl, easy to find along the coast road between Hanoi and Hạ Long. Wide, chewy, brick-red noodles in a paddy crab broth with crab curds, fried fish cake, water spinach and betel leaf. Heartier and darker than anything the capital serves.",
+        order: "Cho tôi một bát bánh đa cua.", price: "35,000 to 60,000 VND"
+      }
+    ]
+  },
+  {
+    id: "drinks",
+    title: "Drinks and sweet things",
+    blurb: "Vietnam takes coffee more seriously than most places take wine. Pace yourself, the robusta is strong.",
+    colour: "var(--robusta)",
+    dishes: [
+      {
+        id: "ca-phe-sua-da", name: "Cà phê sữa đá", say: "ca fey suh-uh dah",
+        tags: ["Coffee", "Everywhere", "Any time"],
+        desc: "The everyday one, and the base for everything below it. Dark robusta dripped through a small metal filter onto condensed milk, stirred and poured over ice. Sweet, thick and roughly twice as caffeinated as an espresso, which is why the afternoon in Vietnam feels productive.",
+        order: "Cho tôi một cốc cà phê sữa đá.", price: "20,000 to 45,000 VND"
+      },
+      {
+        id: "ca-phe-trung", name: "Cà phê trứng", say: "ca fey chung",
+        tags: ["Coffee", "Hà Nội", "Any time"],
+        desc: "Egg coffee, invented in Hanoi in the 1940s when fresh milk was scarce. Egg yolk whipped with condensed milk into a warm meringue and floated on strong coffee, served in a bowl of hot water to keep it from setting. Tastes closer to tiramisu than to breakfast. Drink the foam and the coffee together, not separately.",
+        order: "Cho tôi một cốc cà phê trứng.", price: "35,000 to 70,000 VND"
+      },
+      {
+        id: "ca-phe-cot-dua", name: "Cà phê cốt dừa", say: "ca fey coat zuh-uh",
+        tags: ["Coffee", "Everywhere", "Afternoon"],
+        desc: "Coconut coffee: coconut cream blended with ice into a slush and poured over black coffee, so it drinks like a dessert and defeats the heat entirely. Best treated as the thing you order at 3pm rather than with breakfast.",
+        order: "Cho tôi một cốc cà phê cốt dừa.", price: "35,000 to 65,000 VND"
+      },
+      {
+        id: "ca-phe-muoi", name: "Cà phê muối", say: "ca fey moo-oy",
+        tags: ["Coffee", "Everywhere", "Any time"],
+        desc: "Salt coffee, born in Huế and now on every menu in the country. Lightly salted whipped cream sits on top of iced black coffee, and the salt flattens the bitterness in a way sugar never manages. Currently the drink Vietnam is most excited about.",
+        order: "Cho tôi một cốc cà phê muối.", price: "25,000 to 50,000 VND"
+      },
+      {
+        id: "sua-chua-ca-phe", name: "Sữa chua cà phê", say: "suh-uh chwah ca fey",
+        tags: ["Coffee", "Hà Nội", "Afternoon"],
+        desc: "Cold house-made yogurt with a shot of concentrated coffee poured over it, eaten with a spoon somewhere between a drink and a dessert. Hanoi is unusually fond of yogurt in general, so you will also see it with sticky rice or mango.",
+        order: "Cho tôi một cốc sữa chua cà phê.", price: "25,000 to 45,000 VND"
+      },
+      {
+        id: "nuoc-mia", name: "Nước mía", say: "nook mee-uh",
+        tags: ["Juice", "Everywhere", "Afternoon"],
+        desc: "Sugarcane fed through a hand-cranked press with a whole kumquat thrown in, so the citrus keeps it from being cloying. Sold from carts for small change and served in a bag with ice. The most refreshing thing available on a 35 degree afternoon.",
+        order: "Cho tôi một cốc nước mía.", price: "10,000 to 20,000 VND"
+      },
+      {
+        id: "sinh-to", name: "Sinh tố", say: "sing toe",
+        tags: ["Smoothie", "Everywhere", "Any time"],
+        desc: "Fruit blended with ice and condensed milk. Avocado is the one that surprises people, thick and barely sweet, and soursop, mango and jackfruit are all worth a stop. Ask for it without milk if you want the fruit alone.",
+        order: "Cho tôi một cốc sinh tố bơ.", price: "25,000 to 55,000 VND"
+      },
+      {
+        id: "che", name: "Chè", say: "cheh",
+        tags: ["Dessert", "Everywhere", "Afternoon"],
+        desc: "A whole family of sweet cups rather than one dish: beans, lotus seed, jelly, sticky rice, tropical fruit and coconut milk layered over crushed ice, in as many combinations as the shop can think of. Point at what looks good in the display and let them build it.",
+        order: "Cho tôi một cốc chè.", price: "15,000 to 35,000 VND"
+      },
+      {
+        id: "bia-hoi", name: "Bia hơi", say: "bee-uh hoy",
+        tags: ["Beer", "Hà Nội", "Evening"],
+        desc: "Fresh beer brewed that morning with no preservatives, delivered daily and poured from a keg into a glass on a street corner. Light, around four percent and among the cheapest beer anywhere in the world. The corner of Tạ Hiện in the Old Quarter is the obvious place, but every neighbourhood has its own.",
+        order: "Cho tôi một cốc bia hơi.", price: "10,000 to 25,000 VND a glass"
+      }
+    ]
+  }
+];
+
+/* ---------- render ---------- */
+const guide = document.getElementById("guide");
+const catClass = { standards: "cat-standards", deeper: "cat-deeper", coast: "cat-coast", drinks: "cat-drinks" };
+
+SECTIONS.forEach(section => {
+  const el = document.createElement("section");
+  el.className = "section";
+  el.id = section.id;
+
+  const head = document.createElement("div");
+  head.className = "section-head";
+  head.innerHTML =
+    '<span class="tick" style="background:' + section.colour + '" aria-hidden="true"></span>' +
+    "<h2>" + section.title + "</h2>" +
+    "<p>" + section.blurb + "</p>";
+  el.appendChild(head);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  section.dishes.forEach(dish => {
+    const card = document.createElement("article");
+    card.className = "card " + catClass[section.id];
+
+    const shot = '<div class="shot" data-id="' + dish.id + '"><div class="plate" aria-hidden="true">' + dish.name + "</div></div>";
+
+    card.innerHTML =
+      shot +
+      '<div class="card-body">' +
+        '<h3 class="name">' + dish.name + "</h3>" +
+        '<p class="say">say it like: ' + dish.say + "</p>" +
+        '<ul class="tags">' + dish.tags.map(t => "<li>" + t + "</li>").join("") + "</ul>" +
+        '<p class="desc">' + dish.desc + "</p>" +
+        '<div class="order">' +
+          '<span class="order-label">Order it</span>' +
+          '<p class="order-vn">' + dish.order + "</p>" +
+          '<p class="price">' + dish.price + "</p>" +
+        "</div>" +
+      "</div>";
+
+    grid.appendChild(card);
+  });
+
+  el.appendChild(grid);
+  guide.appendChild(el);
+});
+
+/* ---------- photo loader ----------
+   In order, per dish:
+   1. photos/<id>.jpg sitting next to this file. No network, works everywhere.
+      Run fetch-photos.sh once to create them.
+   2. the lead photo of the Vietnamese or English Wikipedia article
+   3. a Wikimedia Commons file search
+   4. nothing found, so the coloured name plate stays
+   Steps 2 and 3 need a live connection and are blocked inside sandboxed
+   previews, which is why step 1 exists.                                   */
+
+function attachPhoto(shot, img, name) {
+  img.alt = name;
+  img.style.position = "absolute";
+  img.style.inset = "0";
+  img.style.width = "100%";
+  img.style.height = "100%";
+  img.style.objectFit = "cover";
+  img.style.zIndex = "2";
+  img.style.opacity = "0";
+  img.style.transition = "opacity .45s ease";
+  shot.appendChild(img);
+  requestAnimationFrame(() => { img.style.opacity = "1"; });
+}
+
+function showPhoto(shot, url, name) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => { attachPhoto(shot, img, name); resolve(true); };
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
+async function wikiThumb(lang, title) {
+  const url = "https://" + lang + ".wikipedia.org/w/api.php?action=query&format=json&origin=*" +
+    "&prop=pageimages&piprop=thumbnail&pithumbsize=900&redirects=1&titles=" + encodeURIComponent(title);
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const pages = ((await res.json()).query || {}).pages || {};
+  for (const key in pages) {
+    const thumb = pages[key].thumbnail;
+    if (thumb && thumb.source) return thumb.source;
+  }
+  return null;
+}
+
+async function commonsThumb(query) {
+  const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*" +
+    "&generator=search&gsrnamespace=6&gsrlimit=1&gsrsearch=" +
+    encodeURIComponent("filetype:bitmap " + query) +
+    "&prop=imageinfo&iiprop=url&iiurlwidth=900";
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const pages = ((await res.json()).query || {}).pages || {};
+  for (const key in pages) {
+    const info = pages[key].imageinfo;
+    if (info && info[0] && info[0].thumburl) return info[0].thumburl;
+  }
+  return null;
+}
+
+async function loadPhoto(dish) {
+  const shot = document.querySelector('.shot[data-id="' + dish.id + '"]');
+  if (!shot) return;
+
+  const local = (PHOTOS[dish.id] || "").trim();
+  if (local && await showPhoto(shot, local, dish.name)) return;
+
+  const source = PHOTO_SOURCES[dish.id];
+  if (!source) return;
+
+  for (const pair of (source.wiki || [])) {
+    try {
+      const url = await wikiThumb(pair[0], pair[1]);
+      if (url && await showPhoto(shot, url, dish.name)) return;
+    } catch (err) { /* try the next candidate */ }
+  }
+  if (source.commons) {
+    try {
+      const url = await commonsThumb(source.commons);
+      if (url) await showPhoto(shot, url, dish.name);
+    } catch (err) { /* keep the name plate */ }
+  }
+}
+
+SECTIONS.forEach(section => section.dishes.forEach(loadPhoto));
+
+/* ---------- hero name cycle ---------- */
+const cycleNames = ["phở", "bún chả", "bánh mì", "chả cá", "chả mực", "cà phê trứng", "bia hơi"];
+const cycleEl = document.getElementById("cycle");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduced) {
+  let i = 0;
+  setInterval(() => {
+    cycleEl.classList.add("out");
+    setTimeout(() => {
+      i = (i + 1) % cycleNames.length;
+      cycleEl.textContent = cycleNames[i];
+      cycleEl.classList.remove("out");
+    }, 340);
+  }, 2400);
+}
+
+/* ---------- scroll reveal ---------- */
+if (reduced) {
+  document.querySelectorAll(".card").forEach(c => c.classList.add("shown"));
+} else {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("shown");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".card").forEach((c, n) => {
+    c.style.transitionDelay = (n % 3) * 70 + "ms";
+    io.observe(c);
+  });
+}
+</script>
+</body>
+</html>
