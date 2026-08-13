@@ -285,6 +285,162 @@
   footer{padding:clamp(2.5rem,5vw,3.75rem) 0;font-size:.88rem;color:var(--ink-soft);}
   footer p{margin:0 0 .5rem;max-width:46rem;}
 
+  /* ---------- eaten tracker ---------- */
+  .tracker{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:var(--ink);
+    color:var(--rice);
+    border-bottom:1px solid rgba(252,251,247,.14);
+  }
+  .tracker-inner{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.6rem clamp(.8rem,2.4vw,1.6rem);
+    padding-top:.72rem;
+    padding-bottom:.72rem;
+  }
+  .tracker-count{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.74rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    display:flex;
+    align-items:baseline;
+    gap:.4rem;
+  }
+  .tracker-count strong{
+    font-size:1.2rem;
+    font-weight:900;
+    letter-spacing:-.02em;
+    color:var(--turmeric);
+  }
+  .tracker-count span{opacity:.66;}
+  .tracker-bar{
+    flex:1 1 7rem;
+    min-width:5rem;
+    height:4px;
+    background:rgba(252,251,247,.18);
+  }
+  .tracker-bar i{
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--turmeric);
+    transition:width .4s ease;
+  }
+  .tracker-filters{display:flex;flex:none;}
+  .tracker-filters button{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.66rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    padding:.42rem .68rem;
+    margin-left:-1px;
+    background:transparent;
+    color:rgba(252,251,247,.6);
+    border:1px solid rgba(252,251,247,.24);
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .tracker-filters button:hover{color:var(--rice);border-color:rgba(252,251,247,.5);}
+  .tracker-filters button.on{background:var(--turmeric);border-color:var(--turmeric);color:var(--ink);}
+  .tracker-filters button:focus-visible,.ate:focus-visible{outline:2px solid var(--turmeric);outline-offset:2px;}
+
+  .filter-empty{
+    margin:clamp(2rem,5vw,3.5rem) 0 0;
+    font-style:italic;
+    color:var(--ink-soft);
+  }
+  .card.hide,.section.hide{display:none;}
+
+  /* ---------- ate it control ---------- */
+  .eaten-badge{
+    position:absolute;
+    z-index:4;
+    top:0;
+    left:0;
+    display:none;
+    padding:.4rem .62rem;
+    background:var(--jade);
+    color:var(--rice);
+    font-family:var(--display);
+    font-weight:800;
+    font-size:.6rem;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+    pointer-events:none;
+  }
+  .card.eaten .eaten-badge{display:block;}
+
+  .ate{
+    display:flex;
+    align-items:flex-start;
+    gap:.6rem;
+    width:100%;
+    margin-top:1rem;
+    padding:.72rem .78rem;
+    font:inherit;
+    text-align:left;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--line);
+    cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .ate:hover{border-color:var(--ink-soft);background:rgba(22,18,15,.035);}
+  .ate-box{
+    flex:none;
+    width:1.05rem;
+    height:1.05rem;
+    margin-top:.1rem;
+    border:1.5px solid currentColor;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .18s ease,border-color .18s ease;
+  }
+  .ate-box svg{
+    width:.74rem;
+    height:.74rem;
+    fill:none;
+    stroke:var(--rice);
+    stroke-width:3;
+    opacity:0;
+    transition:opacity .18s ease;
+  }
+  .ate-label{
+    display:block;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.7rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .ate-meta{
+    display:block;
+    margin-top:.2rem;
+    font-size:.8rem;
+    font-style:italic;
+    line-height:1.4;
+    white-space:pre-line;
+    color:var(--ink-soft);
+  }
+  .ate-meta:empty{display:none;}
+  .card.eaten .ate{border-color:var(--jade);background:rgba(18,79,68,.07);color:var(--jade);}
+  .card.eaten .ate-box{background:var(--jade);border-color:var(--jade);}
+  .card.eaten .ate-box svg{opacity:1;}
+  .card.eaten .ate-meta{color:var(--jade);}
+
+  @media (max-width:560px){
+    .tracker-bar{order:3;flex:1 1 100%;}
+    .tracker-count{flex:1 1 auto;}
+  }
   @media (max-width:520px){
     body{font-size:16px;}
     .grid{grid-template-columns:1fr;}
@@ -333,7 +489,21 @@
   </div>
 </section>
 
+<div class="tracker">
+  <div class="wrap tracker-inner">
+    <p class="tracker-count"><strong id="tk-num">0</strong><span id="tk-of">of 0 eaten</span></p>
+    <div class="tracker-bar" id="tk-bar" role="progressbar" aria-label="Dishes eaten" aria-valuemin="0" aria-valuenow="0"><i id="tk-fill"></i></div>
+    <div class="tracker-filters" role="group" aria-label="Filter dishes">
+      <button type="button" class="on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="eaten" aria-pressed="false">Eaten</button>
+      <button type="button" data-filter="todo" aria-pressed="false">Not yet</button>
+    </div>
+  </div>
+</div>
+
 <main class="wrap" id="guide"></main>
+
+<div class="wrap"><p class="filter-empty" id="empty-note" hidden>Nothing matches this filter yet.</p></div>
 
 <section class="phrasebook">
   <div class="wrap">
@@ -354,6 +524,7 @@
   <div class="wrap">
     <p>Prices are rough street prices and move around. Tourist districts charge more, and a sit-down restaurant version of any of these can cost several times the street version.</p>
     <p>Dish names are written with Vietnamese diacritics because the marks change the word. If you are typing a name into a map app, the unmarked spelling usually works too.</p>
+    <p>What you tick off is stored in this browser only. There is no account and no server, so the list will not follow you to another phone or survive clearing your browsing data. If your device offers a location when you tick something, it is saved beside the time in that same local record.</p>
   </div>
 </footer>
 
@@ -663,8 +834,18 @@ SECTIONS.forEach(section => {
   section.dishes.forEach(dish => {
     const card = document.createElement("article");
     card.className = "card " + catClass[section.id];
+    card.dataset.dish = dish.id;
 
-    const shot = '<div class="shot" data-id="' + dish.id + '"><div class="plate" aria-hidden="true">' + dish.name + "</div></div>";
+    const shot = '<div class="shot" data-id="' + dish.id + '">' +
+      '<div class="plate" aria-hidden="true">' + dish.name + "</div>" +
+      '<span class="eaten-badge">Eaten</span>' +
+      "</div>";
+
+    const ate =
+      '<button type="button" class="ate" aria-pressed="false">' +
+        '<span class="ate-box" aria-hidden="true"><svg viewBox="0 0 16 16"><polyline points="2.5,8.5 6.3,12 13.5,4.2"></polyline></svg></span>' +
+        '<span class="ate-text"><span class="ate-label">Ate it</span><span class="ate-meta"></span></span>' +
+      "</button>";
 
     card.innerHTML =
       shot +
@@ -678,6 +859,7 @@ SECTIONS.forEach(section => {
           '<p class="order-vn">' + dish.order + "</p>" +
           '<p class="price">' + dish.price + "</p>" +
         "</div>" +
+        ate +
       "</div>";
 
     grid.appendChild(card);
@@ -686,6 +868,176 @@ SECTIONS.forEach(section => {
   el.appendChild(grid);
   guide.appendChild(el);
 });
+
+/* ---------- eaten tracker ----------
+   Everything below lives in this browser only. Nothing is sent
+   anywhere except one optional lookup that turns the coordinates
+   your device reports into a readable place name.
+   Shape of a saved entry:
+     { at: ISO string, lat?: number, lon?: number, place?: string }
+   ------------------------------------------------------------- */
+
+const STORE_KEY = "hhfg.eaten.v1";
+const ALL_DISHES = SECTIONS.reduce((acc, s) => acc.concat(s.dishes), []);
+const TOTAL = ALL_DISHES.length;
+
+let log = {};
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) log = JSON.parse(raw) || {};
+} catch (err) { log = {}; }
+
+function saveLog() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(log)); }
+  catch (err) { /* private browsing or storage full, keep it in memory */ }
+}
+
+const stampFmt = new Intl.DateTimeFormat(undefined, {
+  day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+});
+
+function stampText(entry, extra) {
+  if (!entry) return "";
+  const lines = [stampFmt.format(new Date(entry.at))];
+  if (entry.place) lines.push(entry.place);
+  else if (typeof entry.lat === "number") lines.push(entry.lat.toFixed(4) + ", " + entry.lon.toFixed(4));
+  if (extra) lines.push(extra);
+  return lines.join("\n");
+}
+
+function paint(id, extra) {
+  const card = document.querySelector('.card[data-dish="' + id + '"]');
+  if (!card) return;
+  const entry = log[id];
+  card.classList.toggle("eaten", !!entry);
+  card.querySelector(".ate").setAttribute("aria-pressed", entry ? "true" : "false");
+  card.querySelector(".ate-label").textContent = entry ? "Eaten" : "Ate it";
+  card.querySelector(".ate-meta").textContent = stampText(entry, extra);
+}
+
+/* ---------- filter and progress ---------- */
+let activeFilter = "all";
+const tkNum = document.getElementById("tk-num");
+const tkOf = document.getElementById("tk-of");
+const tkBar = document.getElementById("tk-bar");
+const tkFill = document.getElementById("tk-fill");
+const emptyNote = document.getElementById("empty-note");
+
+function applyFilter() {
+  let shown = 0;
+  document.querySelectorAll(".section").forEach(sec => {
+    let visible = 0;
+    sec.querySelectorAll(".card").forEach(card => {
+      const eaten = !!log[card.dataset.dish];
+      const keep = activeFilter === "all" ||
+        (activeFilter === "eaten" && eaten) ||
+        (activeFilter === "todo" && !eaten);
+      card.classList.toggle("hide", !keep);
+      if (keep) visible++;
+    });
+    sec.classList.toggle("hide", visible === 0);
+    shown += visible;
+  });
+  emptyNote.hidden = shown > 0;
+}
+
+function refresh() {
+  const n = ALL_DISHES.filter(d => log[d.id]).length;
+  tkNum.textContent = n;
+  tkOf.textContent = "of " + TOTAL + " eaten";
+  tkFill.style.width = (TOTAL ? (n / TOTAL) * 100 : 0) + "%";
+  tkBar.setAttribute("aria-valuenow", n);
+  tkBar.setAttribute("aria-valuemax", TOTAL);
+  applyFilter();
+}
+
+document.querySelectorAll(".tracker-filters button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll(".tracker-filters button").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    applyFilter();
+  });
+});
+
+/* ---------- location, best effort ---------- */
+let geoBlocked = false;
+
+function getPosition() {
+  return new Promise(resolve => {
+    if (geoBlocked || !navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      err => { if (err && err.code === 1) geoBlocked = true; resolve(null); },
+      { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }
+    );
+  });
+}
+
+async function placeName(lat, lon) {
+  try {
+    const res = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" +
+      lat + "&longitude=" + lon + "&localityLanguage=en");
+    if (!res.ok) return null;
+    const d = await res.json();
+    const seen = new Set();
+    const parts = [];
+    [d.locality, d.city, d.principalSubdivision, d.countryName].forEach(v => {
+      const s = (v || "").trim();
+      if (!s) return;
+      const key = s.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      parts.push(s);
+    });
+    return parts.slice(0, 3).join(", ") || null;
+  } catch (err) { return null; }
+}
+
+async function markEaten(id) {
+  const entry = { at: new Date().toISOString() };
+  log[id] = entry;
+  saveLog();
+  refresh();
+
+  if (geoBlocked || !navigator.geolocation) { paint(id); return; }
+  paint(id, "finding where you are");
+
+  const pos = await getPosition();
+  if (log[id] !== entry) return;            // unchecked while we waited
+  if (!pos) { paint(id); return; }
+
+  entry.lat = pos.lat;
+  entry.lon = pos.lon;
+  saveLog();
+  paint(id);
+
+  const place = await placeName(pos.lat, pos.lon);
+  if (log[id] !== entry || !place) return;
+  entry.place = place;
+  saveLog();
+  paint(id);
+}
+
+document.querySelectorAll(".card .ate").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.closest(".card").dataset.dish;
+    if (log[id]) {
+      delete log[id];
+      saveLog();
+      paint(id);
+      refresh();
+    } else {
+      markEaten(id);
+    }
+  });
+});
+
+ALL_DISHES.forEach(d => paint(d.id));
+refresh();
 
 /* ---------- photo loader ----------
    In order, per dish:
